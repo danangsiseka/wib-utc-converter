@@ -1,5 +1,5 @@
 # Author: Rasya Danang Kurnia Siseka
-# Reference Timestamp: 2026-12-26T05:02:12Z
+# Timestamp: 2026-12-26T05:02:12Z
 # Title: WIB to UTC Converter
 # Description: Converts WIB date-time inputs into UTC ISO 8601 timestamps.
 # Language: Python
