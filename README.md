@@ -12,11 +12,11 @@ So enjoy it, just like gazing at the night sky and its brilliant stars. Warm reg
 
 <div align="center">
 
-# Rock-Paper-Scissors CLI
+# WIB to UTC Converter
 
-**A Lightweight Python Command-Line Rock-Paper-Scissors Game**
+**A Lightweight Python Utility for UTC ISO 8601 Conversion**
 
-A small, dependency-free Python game where a player competes against a computer opponent that randomly selects rock, paper, or scissors. The application validates player input, reports each round's result, and tracks session scores.
+A small, dependency-free Python utility that converts timestamps from Western Indonesian Time (WIB, UTC+07:00) into standardized UTC ISO 8601 format.
 
 <p>
   <a href="https://github.com/danangsiseka">
@@ -54,7 +54,6 @@ Explore my projects, discover my code, and follow my journey in software develop
   - [Running the Application](#running-running-the-application)
 - [Usage](#eyes-usage)
 - [Input and Output](#arrows_counterclockwise-input-and-output)
-- [Running Tests](#test_tube-running-tests)
 - [Contributing](#wave-contributing)
 - [License](#warning-license)
 - [Connect With Me](#handshake-connect-with-me)
@@ -71,11 +70,11 @@ URL: https://danangsiseka.github.io
 Visit my personal space to explore my identity, projects, interests, and ongoing work.
 -->
 
-**Rock-Paper-Scissors CLI** is a standalone Python command-line game that lets a player compete against a computer opponent in the classic rock-paper-scissors game.
+**WIB to UTC Converter** is a standalone Python utility for converting date-time values expressed in Western Indonesian Time (WIB, UTC+07:00) into Coordinated Universal Time (UTC).
 
-The player enters `rock`, `paper`, or `scissors`. The computer selects one of the same choices at random, and the application evaluates the round using the standard game rules. Wins, losses, and draws are accumulated for the current session.
+The utility accepts a local WIB date-time string or an ISO 8601 timestamp carrying the `+07:00` offset. It then produces a normalized UTC timestamp using the `Z` designator.
 
-The project is intentionally lightweight: it uses Python's standard library, requires no third-party dependencies, and can be launched directly from a terminal.
+The project is intentionally lightweight: it uses Python's standard library, has no third-party dependencies, and can be used from either the command line or another Python program.
 
 ### :space_invader: Tech Stack
 
@@ -87,18 +86,17 @@ A glimpse into my interests, experiences, creative side, and everyday discoverie
 <details>
 <summary><b>Programming Language</b></summary>
 
-- Python 3.9 or newer
+- Python 3.10 or newer
 
 </details>
 
 <details>
 <summary><b>Standard Libraries</b></summary>
 
-- `random` — selects the computer's move.
-- `collections.abc` — provides the callable type used by the game interface.
-- `typing` — provides optional type annotations.
-- `unittest` — runs the automated test suite.
-- `unittest.mock` — provides mock objects for session tests.
+- `datetime` — date-time parsing and timezone conversion.
+- `argparse` — command-line argument handling.
+- `re` — input format validation.
+- `unittest` — automated tests.
 
 </details>
 
@@ -109,16 +107,14 @@ URL: https://www.threads.com/@danangsiseka
 Join my conversations, explore my thoughts, and exchange perspectives on various topics.
 -->
 
-- **Three Standard Choices** — Supports `rock`, `paper`, and `scissors`.
-- **Random Computer Opponent** — Selects the computer's move using Python's random choice function.
-- **Case-Insensitive Input** — Trims surrounding whitespace and normalizes player input.
-- **Round Outcome Evaluation** — Determines wins, losses, and draws according to the standard rules.
-- **Session Score Tracking** — Maintains cumulative wins, losses, and draws while the application is running.
-- **Replay Support** — Allows the player to start another round or finish the session.
-- **Input Validation** — Rejects unsupported moves and invalid replay responses.
-- **Graceful Exit** — Supports `q`, `quit`, and `exit`, as well as EOF and keyboard interruption.
-- **Automated Tests** — Includes unit tests for input validation, game rules, score tracking, and exit behavior.
+- **WIB to UTC Conversion** — Converts timestamps from UTC+07:00 to UTC.
+- **Multiple Input Formats** — Accepts `YYYY-MM-DD HH:MM:SS` and `YYYY-MM-DDTHH:MM:SS+07:00`.
+- **ISO 8601 Output** — Produces UTC timestamps in `YYYY-MM-DDTHH:MM:SSZ` format.
+- **Input Validation** — Rejects invalid dates, unsupported formats, and offsets other than `+07:00`.
+- **Command-Line Interface** — Converts a timestamp directly from a terminal.
+- **Python Module Interface** — Exposes reusable parsing and conversion functions.
 - **Zero Third-Party Dependencies** — Uses only the Python standard library.
+- **Automated Tests** — Includes unit tests for supported formats and invalid inputs.
 
 ### :open_file_folder: Project Structure
 
@@ -128,14 +124,12 @@ Discover my video content, creative projects, and ideas worth sharing.
 -->
 
 ```text
-rock-paper-scissors-cli/
-│
-├── src/
-│   └── rps_game.py
+wib-utc-converter/
 │
 ├── tests/
-│   └── test_rps_game.py
+│   └── test_wib_utc_converter.py
 │
+├── wib_utc_converter.py
 ├── README.md
 └── LICENSE
 ```
@@ -153,7 +147,7 @@ Explore my answers, share perspectives, and engage in meaningful intellectual di
 
 Before using this project, make sure you have:
 
-- Python 3.9 or newer.
+- Python 3.10 or newer.
 - Git (to clone the repository).
 - A terminal or command-line interface.
 
@@ -173,13 +167,13 @@ Explore my academic interests, research contributions, and intellectual pursuits
 Clone the repository:
 
 ```bash
-git clone https://github.com/danangsiseka/rock-paper-scissors-cli.git
+git clone https://github.com/danangsiseka/wib-utc-converter.git
 ```
 
 Navigate to the project directory:
 
 ```bash
-cd rock-paper-scissors-cli
+cd wib-utc-converter
 ```
 
 No additional package installation is required.
@@ -191,18 +185,16 @@ URL: https://www.wattpad.com/user/DanangSiseka
 Discover my literary works, creative stories, and journey through the world of writing.
 -->
 
-Run the game from the repository root:
+Run the converter with a WIB timestamp as the command-line argument:
 
 ```bash
-python src/rps_game.py
+python wib_utc_converter.py "2026-12-26 12:02:12"
 ```
 
-The application displays the game title and prompts the player to enter a move:
+The command prints the converted UTC timestamp:
 
 ```text
-Rock-Paper-Scissors
-Choose rock, paper, or scissors. Enter 'q' to quit.
-Your choice:
+2026-12-26T05:02:12Z
 ```
 
 ---
@@ -214,25 +206,39 @@ URL: https://github.com/danangsiseka
 Explore my projects, discover my code, and follow my journey in software development.
 -->
 
-Enter one of the supported moves when prompted. The computer then selects its move, the application displays the result, and the session score is updated.
+The converter supports two input formats. Both represent the same WIB date and time and produce the same UTC result.
 
-**Example round:**
+**1. Local WIB date-time**
 
-```text
-Rock-Paper-Scissors
-Choose rock, paper, or scissors. Enter 'q' to quit.
-Your choice: rock
-You chose: rock
-Computer chose: scissors
-Result: WIN
-Score — Wins: 1 | Losses: 0 | Draws: 0
-Play another round? (y/n): n
-Goodbye.
+```bash
+python wib_utc_converter.py "2026-12-26 12:02:12"
 ```
 
-The computer's move is random, so the displayed result can differ between runs.
+**2. ISO 8601 timestamp with WIB offset**
 
-To continue playing, enter `y` or `yes` when asked whether to play another round. Enter `n` or `no` to finish the session. Enter `q`, `quit`, or `exit` at the move prompt to leave immediately.
+```bash
+python wib_utc_converter.py "2026-12-26T12:02:12+07:00"
+```
+
+**Expected output for both examples:**
+
+```text
+2026-12-26T05:02:12Z
+```
+
+### Use as a Python Module
+
+The conversion function can also be imported into another Python program:
+
+```python
+from wib_utc_converter import convert_wib_to_utc
+
+result = convert_wib_to_utc("2026-12-26 12:02:12")
+print(result)
+# 2026-12-26T05:02:12Z
+```
+
+The module also provides `parse_wib_timestamp(value)` for parsing a supported input into a timezone-aware `datetime` object.
 
 ---
 
@@ -243,24 +249,16 @@ URL: https://danangsiseka.github.io
 Visit my personal space to explore my identity, projects, interests, and ongoing work.
 -->
 
-| Input | Accepted values | Behavior |
+| Input format | Example | Interpretation |
 | :--- | :--- | :--- |
-| Player move | `rock`, `paper`, `scissors` | Starts a round after normalization. |
-| Quit command | `q`, `quit`, `exit` | Ends the session. |
-| Replay response | `y`, `yes` | Starts another round. |
-| Replay response | `n`, `no` | Ends the session after the current round. |
+| Local WIB date-time | `2026-12-26 12:02:12` | Assumed to be UTC+07:00 |
+| ISO 8601 with offset | `2026-12-26T12:02:12+07:00` | Explicitly UTC+07:00 |
 
-| Player move | Computer move | Result |
-| :--- | :--- | :--- |
-| `rock` | `scissors` | Win |
-| `rock` | `paper` | Loss |
-| `paper` | `rock` | Win |
-| `paper` | `scissors` | Loss |
-| `scissors` | `paper` | Win |
-| `scissors` | `rock` | Loss |
-| Same move | Same move | Draw |
+| Output | Format |
+| :--- | :--- |
+| `2026-12-26T05:02:12Z` | UTC ISO 8601 |
 
-Invalid player moves and replay responses are rejected with a prompt to enter a supported value. Session scores are stored in memory and reset when the application exits.
+**Validation behavior:** Invalid calendar dates, unsupported input formats, empty values, and offsets other than `+07:00` raise `ValueError`. The command-line interface reports the error and exits with a non-zero status.
 
 ---
 
@@ -271,8 +269,6 @@ Run the unit test suite from the repository root:
 ```bash
 python -m unittest discover -s tests -v
 ```
-
-The tests cover choice normalization, invalid choices, all three round outcomes, score accumulation across rounds, invalid input handling, and clean exit behavior.
 
 ---
 
@@ -366,8 +362,8 @@ Explore my answers, share perspectives, and engage in meaningful intellectual di
 -->
 
 - [Python Documentation](https://docs.python.org/3/)
-- [Python `random` Documentation](https://docs.python.org/3/library/random.html)
-- [Python `unittest` Documentation](https://docs.python.org/3/library/unittest.html)
+- [Python `datetime` Documentation](https://docs.python.org/3/library/datetime.html)
+- [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html)
 - [Shields.io](https://shields.io/)
 - [GitHub](https://github.com/)
 
@@ -375,18 +371,10 @@ Explore my answers, share perspectives, and engage in meaningful intellectual di
 
 <div align="center">
 
-**"Built by logic. Felt by humans."**
-
-<br />
+**"Turning ideas into code, and code into meaningful creations."**
 
 Developed with dedication by
 
 **Rasya Danang Kurnia Siseka**
-
-<br />
-
-<a href="https://github.com/danangsiseka">
-  <img src="https://img.shields.io/badge/Explore%20My%20GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="Explore GitHub" />
-</a>
 
 </div>
